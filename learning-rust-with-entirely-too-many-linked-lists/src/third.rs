@@ -62,7 +62,7 @@ impl<T> Drop for List<T> {
     let mut node = self.head.take();
     while let Some(_node) = node {
       if let Ok(mut __node) = Rc::try_unwrap(_node) {
-        node = __node.next;
+        node = __node.next.take();
       }
       else {
         break;
